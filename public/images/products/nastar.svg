@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDF4E3"/>
+      <stop offset="1" stop-color="#F1DFC2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#FFFDF8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FFFDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F5C451"/>
+      <stop offset="0.55" stop-color="#DF9A2B"/>
+      <stop offset="1" stop-color="#B8701A"/>
+    </linearGradient>
+    <linearGradient id="jar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="0.25" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="0.75" stop-color="#D7BFA0" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="360" r="320" fill="url(#glow)"/>
+  <ellipse cx="400" cy="645" rx="260" ry="38" fill="#8C5B32" fill-opacity="0.16"/>
+  <!-- Glass Jar -->
+  <rect x="245" y="210" width="310" height="390" rx="52" fill="#FFF8EC" fill-opacity="0.65" stroke="#D5BC9B" stroke-width="4"/>
+  <!-- Cookies inside jar -->
+  <g>
+    <ellipse cx="320" cy="540" rx="46" ry="36" fill="url(#gold)"/>
+    <ellipse cx="400" cy="546" rx="48" ry="37" fill="url(#gold)"/>
+    <ellipse cx="480" cy="538" rx="46" ry="36" fill="url(#gold)"/>
+    <ellipse cx="348" cy="482" rx="47" ry="36" fill="url(#gold)"/>
+    <ellipse cx="445" cy="482" rx="48" ry="37" fill="url(#gold)"/>
+    <ellipse cx="322" cy="422" rx="45" ry="35" fill="url(#gold)"/>
+    <ellipse cx="405" cy="426" rx="48" ry="36" fill="url(#gold)"/>
+    <ellipse cx="482" cy="420" rx="44" ry="35" fill="url(#gold)"/>
+    <ellipse cx="362" cy="366" rx="46" ry="35" fill="url(#gold)"/>
+    <ellipse cx="448" cy="368" rx="45" ry="35" fill="url(#gold)"/>
+    <!-- Clove tops -->
+    <g fill="#5C3216">
+      <circle cx="320" cy="522" r="4"/><circle cx="400" cy="528" r="4"/><circle cx="480" cy="520" r="4"/>
+      <circle cx="348" cy="464" r="4"/><circle cx="445" cy="464" r="4"/>
+      <circle cx="322" cy="404" r="4"/><circle cx="405" cy="408" r="4"/><circle cx="482" cy="402" r="4"/>
+      <circle cx="362" cy="348" r="4"/><circle cx="448" cy="350" r="4"/>
+    </g>
+    <!-- Gloss highlights -->
+    <g fill="#FFE8A3" fill-opacity="0.55">
+      <ellipse cx="305" cy="528" rx="14" ry="7"/><ellipse cx="385" cy="534" rx="15" ry="7"/><ellipse cx="465" cy="526" rx="14" ry="7"/>
+      <ellipse cx="332" cy="470" rx="15" ry="7"/><ellipse cx="430" cy="470" rx="15" ry="7"/>
+      <ellipse cx="346" cy="354" rx="14" ry="7"/><ellipse cx="432" cy="356" rx="14" ry="7"/>
+    </g>
+  </g>
+  <rect x="245" y="210" width="310" height="390" rx="52" fill="url(#jar)"/>
+  <rect x="275" y="245" width="22" height="310" rx="11" fill="#FFFFFF" fill-opacity="0.45"/>
+  <!-- Lid -->
+  <rect x="235" y="158" width="330" height="58" rx="18" fill="#8D5229"/>
+  <rect x="245" y="165" width="310" height="16" rx="8" fill="#B57444" fill-opacity="0.65"/>
+  <!-- Label ribbon -->
+  <rect x="245" y="458" width="310" height="62" fill="#FFFDF8" fill-opacity="0.92"/>
+  <rect x="245" y="458" width="310" height="4" fill="#C98A3E"/>
+  <rect x="245" y="516" width="310" height="4" fill="#C98A3E"/>
+  <text x="400" y="497" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#5A3016" letter-spacing="4">NASTAR</text>
+  <!-- Foreground plate & 2 cookies -->
+  <ellipse cx="565" cy="635" rx="135" ry="30" fill="#FFFDF8" stroke="#DECBB3" stroke-width="3"/>
+  <ellipse cx="535" cy="612" rx="44" ry="32" fill="url(#gold)"/>
+  <circle cx="535" cy="593" r="4.5" fill="#5C3216"/>
+  <ellipse cx="520" cy="600" rx="13" ry="6" fill="#FFE8A3" fill-opacity="0.65"/>
+  <ellipse cx="600" cy="618" rx="42" ry="30" fill="url(#gold)"/>
+  <circle cx="600" cy="600" r="4.5" fill="#5C3216"/>
+  <ellipse cx="586" cy="607" rx="12" ry="5" fill="#FFE8A3" fill-opacity="0.65"/>
+  <!-- Subtle botanical leaf accent -->
+  <path d="M165 595 C140 530, 175 470, 225 460 C215 515, 200 565, 165 595Z" fill="#7C9662" fill-opacity="0.55"/>
+  <path d="M150 618 C115 585, 108 538, 138 510 C158 545, 162 585, 150 618Z" fill="#5E7748" fill-opacity="0.45"/>
+</svg>

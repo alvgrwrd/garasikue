@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7EBDA"/>
+      <stop offset="1" stop-color="#E8CEAC"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="480" x2="0" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A67448"/>
+      <stop offset="1" stop-color="#7B4E2C"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.72" cy="0.24" r="0.58">
+      <stop offset="0" stop-color="#FFF9EB" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#FFF9EB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#wall)"/>
+  <rect width="1200" height="720" fill="url(#sun)"/>
+  <!-- Soft window arch silhouette -->
+  <path d="M700 0 L1200 0 L1200 490 L700 490 Z" fill="#FFFDF8" fill-opacity="0.28"/>
+  <path d="M760 490 L760 210 C760 95, 860 35, 980 35 C1100 35, 1180 95, 1180 210 L1180 490" stroke="#DFC4A2" stroke-width="10" fill="#FFFDF7" fill-opacity="0.38"/>
+  <!-- Wooden dining table -->
+  <rect y="486" width="1200" height="234" fill="url(#table)"/>
+  <rect y="486" width="1200" height="14" fill="#BD8B5D"/>
+  <!-- Table shadow pool -->
+  <ellipse cx="700" cy="540" rx="430" ry="38" fill="#4B2C16" fill-opacity="0.25"/>
+  <!-- Back-left rattan hamper -->
+  <path d="M350 430 C350 220, 620 220, 620 430" stroke="#B67C42" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <rect x="372" y="348" width="76" height="95" rx="18" fill="#F2BC4D" stroke="#CFA16B" stroke-width="3"/>
+  <rect x="366" y="330" width="88" height="22" rx="6" fill="#7D4322"/>
+  <rect x="462" y="325" width="78" height="118" rx="18" fill="#E9AE3C" stroke="#CFA16B" stroke-width="3"/>
+  <rect x="456" y="308" width="90" height="22" rx="6" fill="#6D381B"/>
+  <path d="M322 418 L648 418 L616 558 C612 572, 600 580, 586 580 L384 580 C370 580, 358 572, 354 558 Z" fill="#C99254" stroke="#96612C" stroke-width="4"/>
+  <rect x="322" y="432" width="326" height="22" fill="#A64B2A"/>
+  <circle cx="485" cy="443" r="18" fill="#8C381B"/>
+  <!-- Right glass cookie jar (Nastar) -->
+  <rect x="740" y="255" width="210" height="285" rx="38" fill="#FFF9EE" fill-opacity="0.7" stroke="#D3B997" stroke-width="4"/>
+  <g fill="#E6A32F">
+    <ellipse cx="798" cy="492" rx="32" ry="24"/><ellipse cx="848" cy="498" rx="34" ry="25"/><ellipse cx="898" cy="490" rx="32" ry="24"/>
+    <ellipse cx="818" cy="448" rx="33" ry="24"/><ellipse cx="876" cy="448" rx="33" ry="24"/>
+    <ellipse cx="798" cy="404" rx="31" ry="23"/><ellipse cx="848" cy="408" rx="33" ry="23"/><ellipse cx="896" cy="402" rx="30" ry="23"/>
+    <ellipse cx="826" cy="364" rx="31" ry="23"/><ellipse cx="876" cy="366" rx="30" ry="23"/>
+  </g>
+  <rect x="730" y="218" width="230" height="42" rx="14" fill="#864A25"/>
+  <rect x="740" y="424" width="210" height="46" fill="#FFFDF8" fill-opacity="0.92"/>
+  <text x="845" y="454" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="600" fill="#5E3015" letter-spacing="3">GARASIKUE</text>
+  <!-- Foreground bamboo tray with jajanan pasar -->
+  <ellipse cx="660" cy="596" rx="220" ry="52" fill="#C9995A" stroke="#966832" stroke-width="8"/>
+  <ellipse cx="660" cy="590" rx="194" ry="40" fill="#54843D"/>
+  <circle cx="578" cy="586" r="24" fill="#49A147"/>
+  <circle cx="628" cy="576" r="22" fill="#E3627A"/>
+  <circle cx="678" cy="586" r="24" fill="#F2B84B"/>
+  <circle cx="728" cy="578" r="22" fill="#D98A30"/>
+  <circle cx="604" cy="604" r="20" fill="#FFFDF6"/>
+  <circle cx="654" cy="608" r="20" fill="#49A147"/>
+  <circle cx="708" cy="606" r="20" fill="#E3627A"/>
+  <!-- Foreground porcelain plate with golden nastar -->
+  <ellipse cx="972" cy="588" rx="126" ry="30" fill="#FFFDF8" stroke="#DECBB3" stroke-width="3"/>
+  <ellipse cx="942" cy="566" rx="34" ry="24" fill="#E4A02D"/>
+  <circle cx="942" cy="552" r="3.5" fill="#5C3216"/>
+  <ellipse cx="998" cy="570" rx="33" ry="23" fill="#E9AB36"/>
+  <circle cx="998" cy="556" r="3.5" fill="#5C3216"/>
+  <!-- Decorative botanical leaves -->
+  <path d="M180 560 C120 430, 185 330, 270 305 C265 405, 240 495, 180 560Z" fill="#708C57" fill-opacity="0.5"/>
+  <path d="M150 582 C85 520, 72 440, 118 396 C158 452, 168 522, 150 582Z" fill="#556F3E" fill-opacity="0.45"/>
+</svg>

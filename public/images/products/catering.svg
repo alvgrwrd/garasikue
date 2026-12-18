@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDF2E6"/>
+      <stop offset="1" stop-color="#ECCDB3"/>
+    </linearGradient>
+    <linearGradient id="rice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE47D"/>
+      <stop offset="1" stop-color="#E3AD2E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="380" r="300" fill="#FFFDF8" fill-opacity="0.48"/>
+  <ellipse cx="400" cy="638" rx="280" ry="38" fill="#7D411E" fill-opacity="0.16"/>
+  <!-- Eco kraft box -->
+  <rect x="165" y="198" width="470" height="416" rx="26" fill="#D0A16A" stroke="#9B6C3A" stroke-width="5"/>
+  <rect x="195" y="228" width="410" height="356" rx="16" fill="#57853F"/>
+  <!-- Fragrant rice cone in center -->
+  <path d="M400 264 L495 452 C495 478, 305 478, 305 452 Z" fill="url(#rice)" stroke="#C9921D" stroke-width="2"/>
+  <ellipse cx="400" cy="454" rx="95" ry="22" fill="#D59D20"/>
+  <!-- Ayam goreng lengkuas -->
+  <ellipse cx="272" cy="495" rx="68" ry="44" fill="#B86B2B"/>
+  <ellipse cx="268" cy="486" rx="54" ry="32" fill="#D18339"/>
+  <path d="M236 476 C265 462, 290 470, 304 486" stroke="#8C4918" stroke-width="3" stroke-linecap="round"/>
+  <!-- Telur balado -->
+  <ellipse cx="520" cy="496" rx="48" ry="38" fill="#C93A2B"/>
+  <ellipse cx="520" cy="492" rx="34" ry="25" fill="#F25A42"/>
+  <ellipse cx="512" cy="484" rx="10" ry="6" fill="#FF9882" fill-opacity="0.6"/>
+  <!-- Perkedel -->
+  <circle cx="278" cy="340" r="38" fill="#D99B44" stroke="#AA6F23" stroke-width="2"/>
+  <circle cx="268" cy="332" r="6" fill="#467A34"/>
+  <circle cx="288" cy="350" r="5" fill="#467A34"/>
+  <!-- Sambal & lalapan -->
+  <circle cx="525" cy="332" r="34" fill="#FFFDF6" stroke="#DCD0BE" stroke-width="3"/>
+  <circle cx="525" cy="332" r="24" fill="#BD2D1D"/>
+  <circle cx="556" cy="396" r="26" fill="#8CD065" stroke="#538D35" stroke-width="4"/>
+  <circle cx="400" cy="534" r="30" fill="#78BA52" stroke="#4D8030" stroke-width="3"/>
+  <circle cx="436" cy="536" r="24" fill="#E3594A"/>
+  <text x="400" y="695" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="600" fill="#6D3418" letter-spacing="4">CATERING NASI BOX</text>
+</svg>

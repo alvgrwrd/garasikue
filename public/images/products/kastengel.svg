@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBF2DF"/>
+      <stop offset="1" stop-color="#EAD3AC"/>
+    </linearGradient>
+    <linearGradient id="cookie" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0BC56"/>
+      <stop offset="1" stop-color="#C88228"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="390" r="300" fill="#FFFDF8" fill-opacity="0.48"/>
+  <ellipse cx="400" cy="642" rx="285" ry="42" fill="#8C5B32" fill-opacity="0.14"/>
+  <!-- Ceramic plate -->
+  <ellipse cx="400" cy="548" rx="275" ry="96" fill="#FFFBF4" stroke="#DCC8AC" stroke-width="5"/>
+  <ellipse cx="400" cy="540" rx="220" ry="68" fill="#F6EEE0"/>
+  <!-- Stack of Kastengel rectangular cheese cookies -->
+  <g stroke="#B8731E" stroke-width="1.5">
+    <rect x="235" y="458" width="170" height="48" rx="10" fill="url(#cookie)" transform="rotate(-6 320 482)"/>
+    <rect x="392" y="472" width="172" height="48" rx="10" fill="url(#cookie)" transform="rotate(8 478 496)"/>
+    <rect x="285" y="410" width="175" height="50" rx="10" fill="url(#cookie)" transform="rotate(-2 372 435)"/>
+    <rect x="365" y="366" width="176" height="50" rx="10" fill="url(#cookie)" transform="rotate(5 453 391)"/>
+    <rect x="260" y="346" width="178" height="50" rx="10" fill="url(#cookie)" transform="rotate(-8 349 371)"/>
+    <rect x="322" y="302" width="180" height="52" rx="10" fill="url(#cookie)" transform="rotate(2 412 328)"/>
+  </g>
+  <!-- Grated toasted cheddar topping strips -->
+  <g fill="#B35E14" fill-opacity="0.72">
+    <rect x="342" y="308" width="22" height="7" rx="3" transform="rotate(-14 342 308)"/>
+    <rect x="378" y="304" width="26" height="7" rx="3" transform="rotate(12 378 304)"/>
+    <rect x="415" y="310" width="24" height="7" rx="3" transform="rotate(-8 415 310)"/>
+    <rect x="454" y="307" width="20" height="7" rx="3" transform="rotate(16 454 307)"/>
+    <rect x="358" y="321" width="28" height="6" rx="3" transform="rotate(5 358 321)"/>
+    <rect x="405" y="323" width="25" height="6" rx="3" transform="rotate(-10 405 323)"/>
+    <rect x="286" y="357" width="22" height="6" rx="3" transform="rotate(10 286 357)"/>
+    <rect x="326" y="353" width="24" height="6" rx="3" transform="rotate(-16 326 353)"/>
+    <rect x="408" y="376" width="24" height="6" rx="3" transform="rotate(8 408 376)"/>
+    <rect x="456" y="382" width="22" height="6" rx="3" transform="rotate(-12 456 382)"/>
+    <rect x="315" y="422" width="24" height="6" rx="3" transform="rotate(-6 315 422)"/>
+    <rect x="370" y="420" width="24" height="6" rx="3" transform="rotate(11 370 420)"/>
+    <rect x="445" y="485" width="24" height="6" rx="3" transform="rotate(15 445 485)"/>
+    <rect x="492" y="492" width="20" height="6" rx="3" transform="rotate(-7 492 492)"/>
+  </g>
+  <!-- Cheese wedge accent -->
+  <path d="M138 565 L240 505 L265 568 L138 592 Z" fill="#F6C945" stroke="#D1951F" stroke-width="3"/>
+  <path d="M138 565 L265 568 L265 628 L138 625 Z" fill="#E3AA29" stroke="#D1951F" stroke-width="3"/>
+  <circle cx="176" cy="596" r="10" fill="#C98D19" fill-opacity="0.65"/>
+  <circle cx="222" cy="588" r="7" fill="#C98D19" fill-opacity="0.65"/>
+  <text x="400" y="695" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="600" fill="#6D3C19" letter-spacing="5">KASTENGEL EDAM</text>
+</svg>

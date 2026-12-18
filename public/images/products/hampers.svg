@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FBF0E4"/>
+      <stop offset="1" stop-color="#E7CEB8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="370" r="310" fill="#FFFDF8" fill-opacity="0.5"/>
+  <ellipse cx="400" cy="642" rx="285" ry="38" fill="#783D22" fill-opacity="0.16"/>
+  <!-- Handle arch of rattan hamper -->
+  <path d="M225 415 C225 140, 575 140, 575 415" stroke="#B27A43" stroke-width="24" stroke-linecap="round" fill="none"/>
+  <path d="M225 415 C225 140, 575 140, 575 415" stroke="#CE975D" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="14 14"/>
+  <!-- Three cookie jars inside basket -->
+  <g>
+    <rect x="235" y="295" width="102" height="145" rx="22" fill="#F2BC4D" stroke="#CFA16B" stroke-width="4"/>
+    <rect x="228" y="275" width="116" height="28" rx="8" fill="#8C4F28"/>
+    <rect x="349" y="268" width="104" height="172" rx="22" fill="#E9B244" stroke="#CFA16B" stroke-width="4"/>
+    <rect x="342" y="246" width="118" height="30" rx="8" fill="#7A4220"/>
+    <rect x="465" y="295" width="100" height="145" rx="22" fill="#FFFDF7" stroke="#D5C5B2" stroke-width="4"/>
+    <rect x="458" y="275" width="114" height="28" rx="8" fill="#8C4F28"/>
+  </g>
+  <!-- Woven rattan basket base -->
+  <path d="M180 412 L620 412 L578 608 C574 624, 560 632, 542 632 L258 632 C240 632, 226 624, 222 608 Z" fill="#C99254" stroke="#9B6730" stroke-width="5"/>
+  <path d="M192 465 L608 465 M204 518 L596 518 M216 572 L584 572" stroke="#9B6730" stroke-width="3" stroke-opacity="0.5"/>
+  <path d="M272 412 L286 632 M356 412 L364 632 M444 412 L436 632 M528 412 L514 632" stroke="#9B6730" stroke-width="3" stroke-opacity="0.4"/>
+  <!-- Terracotta satin ribbon bow -->
+  <rect x="180" y="424" width="440" height="28" fill="#A64B2A"/>
+  <circle cx="400" cy="438" r="24" fill="#8C381B"/>
+  <path d="M388 438 C332 390, 300 444, 344 470 Z" fill="#B85633"/>
+  <path d="M412 438 C468 390, 500 444, 456 470 Z" fill="#B85633"/>
+  <path d="M392 456 L360 532 L386 520 L400 546 L402 456 Z" fill="#8C381B"/>
+  <path d="M408 456 L440 532 L414 520 L400 546 L398 456 Z" fill="#A64B2A"/>
+  <text x="400" y="704" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="600" fill="#6B321A" letter-spacing="4">HAMPERS LEBARAN</text>
+</svg>
