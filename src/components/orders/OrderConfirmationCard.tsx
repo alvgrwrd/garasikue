@@ -75,12 +75,12 @@ export function OrderConfirmationCard({ order }: OrderConfirmationCardProps) {
             <div>
               <p className="text-xs font-medium text-[#8C7563]">Pemesan</p>
               <p className="mt-0.5 font-semibold text-[#2B1D14]">{order.customer_name}</p>
-              <p className="text-xs text-[#6B584B]">{displayWhatsApp(order.customer_whatsapp)}</p>
+              <p className="text-xs text-[#6B584B]">{displayWhatsApp(order.phone)}</p>
             </div>
             <div>
               <p className="text-xs font-medium text-[#8C7563]">Metode &amp; Tanggal</p>
               <p className="mt-0.5 flex items-center gap-1.5 font-semibold text-[#2B1D14]">
-                {order.delivery_method === 'pickup' ? (
+                {order.fulfillment_type === 'pickup' ? (
                   <>
                     <Store className="h-4 w-4 text-[#7C3F23]" /> Ambil sendiri
                   </>
@@ -91,15 +91,15 @@ export function OrderConfirmationCard({ order }: OrderConfirmationCardProps) {
                 )}
               </p>
               <p className="text-xs text-[#6B584B]">
-                {formatTanggalIndonesia(order.scheduled_date)}
+                {formatTanggalIndonesia(order.fulfillment_date)}
               </p>
             </div>
-            {order.delivery_method === 'delivery' && order.delivery_address && (
+            {order.fulfillment_type === 'delivery' && order.address && (
               <div className="sm:col-span-2">
                 <p className="flex items-center gap-1 text-xs font-medium text-[#8C7563]">
                   <MapPin className="h-3.5 w-3.5" /> Alamat Pengiriman
                 </p>
-                <p className="mt-0.5 text-[#3C2B20]">{order.delivery_address}</p>
+                <p className="mt-0.5 text-[#3C2B20]">{order.address}</p>
               </div>
             )}
             {order.notes && (
@@ -118,22 +118,22 @@ export function OrderConfirmationCard({ order }: OrderConfirmationCardProps) {
                   <div>
                     <p className="font-medium text-[#2B1D14]">{item.product_name}</p>
                     <p className="text-xs text-[#7B6656]">
-                      {item.quantity} {item.product_unit} × {formatRupiah(item.unit_price)}
+                      {item.quantity} {item.product_unit} × {formatRupiah(item.price_at_purchase)}
                     </p>
                   </div>
                   <span className="font-semibold text-[#2B1D14]">
-                    {formatRupiah(item.subtotal)}
+                    {formatRupiah(item.price_at_purchase * item.quantity)}
                   </span>
                 </li>
               ))}
             </ul>
             <div className="mt-3 flex items-center justify-between border-t border-[#EAE0D2] pt-3">
-              <span className="font-semibold text-[#2B1D14]">Subtotal Produk</span>
+              <span className="font-semibold text-[#2B1D14]">Total Produk</span>
               <span className="text-lg font-bold text-[#7C3F23]">
-                {formatRupiah(order.subtotal)}
+                {formatRupiah(order.total)}
               </span>
             </div>
-            {order.delivery_method === 'delivery' && (
+            {order.fulfillment_type === 'delivery' && (
               <p className="mt-1 text-right text-xs text-[#8C6D56]">
                 Belum termasuk ongkir (akan diinformasikan via WhatsApp)
               </p>

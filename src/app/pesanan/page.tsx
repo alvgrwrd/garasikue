@@ -114,7 +114,7 @@ export default async function MyOrdersPage() {
                 <div className="p-5">
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#5C4A3D]">
                     <span className="inline-flex items-center gap-1.5 font-medium">
-                      {order.delivery_method === 'pickup' ? (
+                      {order.fulfillment_type === 'pickup' ? (
                         <>
                           <Store className="h-3.5 w-3.5 text-[#7C3F23]" /> Ambil sendiri
                         </>
@@ -125,7 +125,7 @@ export default async function MyOrdersPage() {
                       )}
                     </span>
                     <span>
-                      Jadwal: <strong>{formatTanggalIndonesia(order.scheduled_date)}</strong>
+                      Jadwal: <strong>{formatTanggalIndonesia(order.fulfillment_date)}</strong>
                     </span>
                   </div>
 
@@ -139,7 +139,7 @@ export default async function MyOrdersPage() {
                           </span>
                         </span>
                         <span className="shrink-0 font-medium text-[#3C2B20]">
-                          {formatRupiah(item.subtotal)}
+                          {formatRupiah(item.price_at_purchase * item.quantity)}
                         </span>
                       </li>
                     ))}
@@ -147,9 +147,9 @@ export default async function MyOrdersPage() {
 
                   <div className="mt-4 flex flex-col gap-3 border-t border-[#EFE6DA] pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <p className="text-xs text-[#7B6656]">Subtotal Produk</p>
+                      <p className="text-xs text-[#7B6656]">Total Produk</p>
                       <p className="text-lg font-bold text-[#7C3F23]">
-                        {formatRupiah(order.subtotal)}
+                        {formatRupiah(order.total)}
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">

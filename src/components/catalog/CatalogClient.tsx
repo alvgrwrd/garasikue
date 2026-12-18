@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
+import { getProductCategoryName, getProductCategorySlug } from '@/lib/format';
 import { ProductCard } from './ProductCard';
 import type { Category, Product } from '@/lib/types';
 
@@ -19,13 +20,13 @@ export function CatalogClient({ products, categories }: CatalogClientProps) {
     const keyword = search.trim().toLowerCase();
     return products.filter((product) => {
       const matchCategory =
-        activeCategory === 'semua' || product.category?.slug === activeCategory;
+        activeCategory === 'semua' || getProductCategorySlug(product) === activeCategory;
       const matchPreorder = !onlyPreorder || product.is_preorder;
       const matchSearch =
         !keyword ||
         product.name.toLowerCase().includes(keyword) ||
         (product.description ?? '').toLowerCase().includes(keyword) ||
-        (product.category?.name ?? '').toLowerCase().includes(keyword);
+        (getProductCategoryName(product) ?? '').toLowerCase().includes(keyword);
       return matchCategory && matchPreorder && matchSearch;
     });
   }, [products, activeCategory, onlyPreorder, search]);

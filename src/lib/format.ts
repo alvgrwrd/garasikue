@@ -1,4 +1,4 @@
-import type { OrderStatus } from './types';
+import type { OrderStatus, Product } from './types';
 
 /**
  * Format angka menjadi Rupiah Indonesia: contoh 25000 -> "Rp 25.000"
@@ -9,12 +9,31 @@ export function formatRupiah(amount: number): string {
 }
 
 /**
+ * Ambil label nama kategori dari object join atau kolom string category
+ */
+export function getProductCategoryName(product: Product): string | null {
+  if (typeof product.category === 'string') return product.category || null;
+  return product.category?.name ?? product.category_name ?? null;
+}
+
+/**
+ * Ambil slug kategori dari object join
+ */
+export function getProductCategorySlug(product: Product): string | null {
+  if (typeof product.category === 'object' && product.category !== null) {
+    return product.category.slug;
+  }
+  return null;
+}
+
+/**
  * Format tanggal YYYY-MM-DD menjadi format Indonesia yang mudah dibaca
  */
 export function formatTanggalIndonesia(dateInput: string | Date): string {
-  const date = typeof dateInput === 'string'
-    ? new Date(dateInput.length === 10 ? `${dateInput}T00:00:00` : dateInput)
-    : dateInput;
+  const date =
+    typeof dateInput === 'string'
+      ? new Date(dateInput.length === 10 ? `${dateInput}T00:00:00` : dateInput)
+      : dateInput;
 
   if (Number.isNaN(date.getTime())) return String(dateInput);
 
@@ -33,14 +52,16 @@ export function formatWaktuPesanan(isoString: string): string {
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) return isoString;
 
-  return new Intl.DateTimeFormat('id-ID', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'Asia/Jakarta',
-  }).format(date) + ' WIB';
+  return (
+    new Intl.DateTimeFormat('id-ID', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Asia/Jakarta',
+    }).format(date) + ' WIB'
+  );
 }
 
 /**
@@ -98,35 +119,31 @@ export function slugify(text: string): string {
 
 /**
  * Label dan warna badge status pesanan
+ * Status: baru | diproses | dikirim | selesai | dibatalkan
  */
 export const ORDER_STATUS_META: Record<
   OrderStatus,
   { label: string; description: string; className: string }
 > = {
-  menunggu_konfirmasi: {
-    label: 'Menunggu Konfirmasi',
-    description: 'Pesanan masuk, menunggu konfirmasi & info ongkir via WhatsApp.',
+  baru: {
+    label: 'Baru',
+    description: 'Pesanan baru masuk, menunggu konfirmasi & info ongkir via WhatsApp.',
     className: 'bg-[#FDF3E3] text-[#9A5A13] border-[#F0D5A8]',
   },
-  dikonfirmasi: {
-    label: 'Dikonfirmasi',
-    description: 'Pesanan telah dikonfirmasi oleh tim Garasikue.',
-    className: 'bg-[#EAF2FA] text-[#1E5384] border-[#C3DAF0]',
-  },
   diproses: {
-    label: 'Sedang Dibuat',
-    description: 'Pesanan sedang kami produksi dengan bahan segar.',
+    label: 'Diproses',
+    description: 'Pesanan telah dikonfirmasi dan sedang dibuat di dapur Garasikue.',
     className: 'bg-[#F4ECFA] text-[#66338A] border-[#DEC6F0]',
   },
-  siap: {
-    label: 'Siap Diambil / Diantar',
-    description: 'Pesanan sudah siap sesuai jadwal yang dipilih.',
-    className: 'bg-[#EBF5EE] text-[#266041] border-[#BFE0C9]',
+  dikirim: {
+    label: 'Dikirim',
+    description: 'Pesanan sedang diantar atau siap diambil sesuai jadwal.',
+    className: 'bg-[#EAF2FA] text-[#1E5384] border-[#C3DAF0]',
   },
   selesai: {
     label: 'Selesai',
-    description: 'Pesanan telah diterima. Terima kasih telah memesan di Garasikue!',
-    className: 'bg-[#ECEAE5] text-[#4A4038] border-[#D6D0C7]',
+    description: 'Pesanan telah selesai diterima. Terima kasih telah memesan di Garasikue!',
+    className: 'bg-[#EBF5EE] text-[#266041] border-[#BFE0C9]',
   },
   dibatalkan: {
     label: 'Dibatalkan',
@@ -136,10 +153,9 @@ export const ORDER_STATUS_META: Record<
 };
 
 export const ORDER_STATUS_LIST: OrderStatus[] = [
-  'menunggu_konfirmasi',
-  'dikonfirmasi',
+  'baru',
   'diproses',
-  'siap',
+  'dikirim',
   'selesai',
   'dibatalkan',
 ];

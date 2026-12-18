@@ -12,14 +12,14 @@ export function buildOrderWhatsAppUrl(order: Order): string {
   const phone = getStoreWhatsAppNumber();
   const items = order.order_items ?? [];
   const itemLines = items
-    .map(
-      (item, idx) =>
-        `${idx + 1}. ${item.product_name} (${item.quantity} ${item.product_unit} × ${formatRupiah(item.unit_price)}) = ${formatRupiah(item.subtotal)}`
-    )
+    .map((item, idx) => {
+      const lineTotal = item.price_at_purchase * item.quantity;
+      return `${idx + 1}. ${item.product_name} (${item.quantity} ${item.product_unit} × ${formatRupiah(item.price_at_purchase)}) = ${formatRupiah(lineTotal)}`;
+    })
     .join('\n');
 
   const deliveryLabel =
-    order.delivery_method === 'pickup' ? 'Ambil sendiri' : 'Diantar (ongkir dikonfirmasi)';
+    order.fulfillment_type === 'pickup' ? 'Ambil sendiri' : 'Diantar (ongkir dikonfirmasi)';
 
   const lines = [
     `Halo Garasikue! Saya ingin mengonfirmasi pesanan saya:`,
@@ -27,16 +27,16 @@ export function buildOrderWhatsAppUrl(order: Order): string {
     `*No. Pesanan:* ${order.order_number}`,
     `*Nama:* ${order.customer_name}`,
     `*Metode:* ${deliveryLabel}`,
-    `*Tanggal:* ${formatTanggalIndonesia(order.scheduled_date)}`,
-    order.delivery_method === 'delivery' && order.delivery_address
-      ? `*Alamat:* ${order.delivery_address}`
+    `*Tanggal:* ${formatTanggalIndonesia(order.fulfillment_date)}`,
+    order.fulfillment_type === 'delivery' && order.address
+      ? `*Alamat:* ${order.address}`
       : null,
     ``,
     `*Rincian Pesanan:*`,
     itemLines || '- (Lihat detail pada sistem)',
     ``,
-    `*Subtotal Produk:* ${formatRupiah(order.subtotal)}`,
-    order.delivery_method === 'delivery'
+    `*Total Produk:* ${formatRupiah(order.total)}`,
+    order.fulfillment_type === 'delivery'
       ? `*(Belum termasuk ongkir, mohon info total ongkir & pembayaran)*`
       : `*(Mohon info detail lokasi pengambilan & pembayaran)*`,
     order.notes ? `\n*Catatan:* ${order.notes}` : null,

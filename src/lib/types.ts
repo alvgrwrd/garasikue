@@ -1,23 +1,22 @@
 export type UserRole = 'customer' | 'admin';
 
 export type OrderStatus =
-  | 'menunggu_konfirmasi'
-  | 'dikonfirmasi'
+  | 'baru'
   | 'diproses'
-  | 'siap'
+  | 'dikirim'
   | 'selesai'
   | 'dibatalkan';
 
-export type DeliveryMethod = 'pickup' | 'delivery';
+export type FulfillmentType = 'pickup' | 'delivery';
 
 export interface Profile {
   id: string;
   full_name: string | null;
-  whatsapp: string | null;
+  phone: string | null;
   address: string | null;
   role: UserRole;
   created_at: string;
-  updated_at: string;
+  updated_at?: string;
 }
 
 export interface Category {
@@ -32,6 +31,7 @@ export interface Category {
 export interface Product {
   id: string;
   category_id: string | null;
+  category_name?: string | null;
   name: string;
   slug: string;
   description: string | null;
@@ -47,7 +47,7 @@ export interface Product {
   is_featured: boolean;
   created_at?: string;
   updated_at?: string;
-  category?: Pick<Category, 'id' | 'name' | 'slug'> | null;
+  category?: Pick<Category, 'id' | 'name' | 'slug'> | string | null;
 }
 
 export interface CartItem {
@@ -69,9 +69,8 @@ export interface OrderItem {
   product_id: string | null;
   product_name: string;
   product_unit: string;
-  unit_price: number;
+  price_at_purchase: number;
   quantity: number;
-  subtotal: number;
 }
 
 export interface Order {
@@ -79,15 +78,15 @@ export interface Order {
   order_number: string;
   user_id: string;
   customer_name: string;
-  customer_whatsapp: string;
-  delivery_method: DeliveryMethod;
-  delivery_address: string | null;
-  scheduled_date: string;
+  phone: string;
+  address: string | null;
   notes: string | null;
-  subtotal: number;
+  fulfillment_type: FulfillmentType;
+  fulfillment_date: string;
+  total: number;
   status: OrderStatus;
   admin_notes: string | null;
   created_at: string;
-  updated_at: string;
+  updated_at?: string;
   order_items?: OrderItem[];
 }

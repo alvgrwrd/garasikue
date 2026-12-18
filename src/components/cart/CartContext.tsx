@@ -48,7 +48,7 @@ function sanitizeItems(raw: unknown): CartItem[] {
     .map((item) => {
       const minOrder = Math.max(1, Number(item.minOrder) || 1);
       const qty = Math.max(minOrder, Math.floor(item.quantity));
-      const stock = typeof item.stock === 'number' ? item.stock : null;
+      const stock = !item.isPreorder && typeof item.stock === 'number' ? item.stock : null;
       return {
         ...item,
         minOrder,
@@ -103,15 +103,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const addItem = useCallback((product: Product, quantity: number): CartFeedback => {
     const minOrder = Math.max(1, product.min_order || 1);
     const requested = Math.floor(quantity);
+    // Produk pre-order/catering tidak dibatasi stok; hanya ready stock yang dicek stoknya
+    const effectiveStock = !product.is_preorder && product.stock !== null ? product.stock : null;
 
-    if (product.stock !== null && product.stock <= 0) {
+    if (effectiveStock !== null && effectiveStock <= 0) {
       return { ok: false, message: `Maaf, stok ${product.name} sedang habis.` };
     }
 
-    if (product.stock !== null && product.stock < minOrder) {
+    if (effectiveStock !== null && effectiveStock < minOrder) {
       return {
         ok: false,
-        message: `Stok tersisa (${product.stock} ${product.unit}) kurang dari minimal pemesanan (${minOrder} ${product.unit}).`,
+        message: `Stok tersisa (${effectiveStock} ${product.unit}) kurang dari minimal pemesanan (${minOrder} ${product.unit}).`,
       };
     }
 
@@ -124,10 +126,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const existing = prev.find((i) => i.productId === product.id);
       if (existing) {
         const nextQty = existing.quantity + Math.max(1, requested);
-        if (product.stock !== null && nextQty > product.stock) {
+        if (effectiveStock !== null && nextQty > effectiveStock) {
           feedback = {
             ok: false,
-            message: `Stok ${product.name} tersisa ${product.stock} ${product.unit}.`,
+            message: `Stok ${product.name} tersisa ${effectiveStock} ${product.unit}.`,
           };
           return prev;
         }
@@ -136,7 +138,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
             ? {
                 ...i,
                 price: product.price,
-                stock: product.stock,
+                stock: effectiveStock,
                 minOrder,
                 unit: product.unit,
                 isPreorder: product.is_preorder,
@@ -148,10 +150,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
 
       const initialQty = Math.max(minOrder, requested);
-      if (product.stock !== null && initialQty > product.stock) {
+      if (effectiveStock !== null && initialQty > effectiveStock) {
         feedback = {
           ok: false,
-          message: `Stok ${product.name} hanya tersisa ${product.stock} ${product.unit}.`,
+          message: `Stok ${product.name} hanya tersisa ${effectiveStock} ${product.unit}.`,
         };
         return prev;
       }
@@ -172,7 +174,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           price: product.price,
           unit: product.unit,
           minOrder,
-          stock: product.stock,
+          stock: effectiveStock,
           isPreorder: product.is_preorder,
           imageUrl: product.image_url,
           quantity: initialQty,
@@ -199,7 +201,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         return prev;
       }
 
-      if (target.stock !== null && nextQty > target.stock) {
+      if (!target.isPreorder && target.stock !== null && nextQty > target.stock) {
         feedback = {
           ok: false,
           message: `Stok ${target.name} tersisa ${target.stock} ${target.unit}.`,

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { CalendarClock, PackageCheck, PackageX } from 'lucide-react';
-import { formatRupiah } from '@/lib/format';
+import { formatRupiah, getProductCategoryName } from '@/lib/format';
 import type { Product } from '@/lib/types';
 
 interface ProductCardProps {
@@ -8,7 +8,9 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const isOutOfStock = product.stock !== null && product.stock <= 0;
+  const effectiveStock = !product.is_preorder && product.stock !== null ? product.stock : null;
+  const isOutOfStock = effectiveStock !== null && effectiveStock <= 0;
+  const categoryName = getProductCategoryName(product);
   const imageSrc = product.image_url || '/images/products/nastar.svg';
 
   return (
@@ -56,9 +58,9 @@ export function ProductCard({ product }: ProductCardProps) {
 
       {/* Info */}
       <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-        {product.category?.name && (
+        {categoryName && (
           <span className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#9B7250]">
-            {product.category.name}
+            {categoryName}
           </span>
         )}
         <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug text-[#2B1D14] group-hover:text-[#7C3F23] sm:text-base">
@@ -75,13 +77,13 @@ export function ProductCard({ product }: ProductCardProps) {
             </p>
           </div>
           <p className="mt-1 text-xs text-[#7B6656]">
-            {product.stock === null
-              ? product.is_preorder
-                ? product.preorder_note || 'Dibuat segar sesuai pesanan'
-                : 'Tersedia sesuai pesanan'
-              : product.stock > 0
-                ? `Tersisa ${product.stock} ${product.unit}`
-                : 'Sementara habis'}
+            {product.is_preorder
+              ? product.preorder_note || 'Pre-order · Tanpa batas stok'
+              : effectiveStock === null
+                ? 'Ready stock sesuai pesanan'
+                : effectiveStock > 0
+                  ? `Tersisa ${effectiveStock} ${product.unit}`
+                  : 'Sementara habis'}
           </p>
         </div>
       </div>

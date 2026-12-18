@@ -1,3 +1,4 @@
+import { getProductCategoryName, getProductCategorySlug } from './format';
 import { SAMPLE_CATEGORIES, SAMPLE_PRODUCTS } from './sample-data';
 import { createClient } from './supabase/server';
 import type { Category, Order, Product } from './types';
@@ -32,14 +33,14 @@ export async function getActiveProducts(options?: {
   if (!supabase) {
     let list = SAMPLE_PRODUCTS.filter((p) => p.is_active);
     if (categorySlug && categorySlug !== 'semua') {
-      list = list.filter((p) => p.category?.slug === categorySlug);
+      list = list.filter((p) => getProductCategorySlug(p) === categorySlug);
     }
     if (search) {
       list = list.filter(
         (p) =>
           p.name.toLowerCase().includes(search) ||
           (p.description ?? '').toLowerCase().includes(search) ||
-          (p.category?.name ?? '').toLowerCase().includes(search)
+          (getProductCategoryName(p) ?? '').toLowerCase().includes(search)
       );
     }
     return { products: list, isDemo: true };
@@ -64,7 +65,7 @@ export async function getActiveProducts(options?: {
 
   let products = data as unknown as Product[];
   if (categorySlug && categorySlug !== 'semua') {
-    products = products.filter((p) => p.category?.slug === categorySlug);
+    products = products.filter((p) => getProductCategorySlug(p) === categorySlug);
   }
 
   return { products, isDemo: false };

@@ -1,5 +1,16 @@
+export function getSupabaseUrl(): string {
+  const raw = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').trim();
+  if (!raw) return '';
+  try {
+    const parsed = new URL(raw);
+    return parsed.origin;
+  } catch {
+    return raw;
+  }
+}
+
 export function isSupabaseConfigured(): boolean {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = getSupabaseUrl();
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !anonKey) return false;

@@ -21,7 +21,7 @@ import {
   normalizeIndonesianWhatsApp,
 } from '@/lib/format';
 import { createClient } from '@/lib/supabase/client';
-import type { DeliveryMethod, Profile } from '@/lib/types';
+import type { FulfillmentType, Profile } from '@/lib/types';
 
 interface CheckoutClientProps {
   profile: Profile | null;
@@ -40,12 +40,10 @@ export function CheckoutClient({
   const todayISO = getTodayJakartaISO();
 
   const [customerName, setCustomerName] = useState(profile?.full_name ?? '');
-  const [customerWhatsapp, setCustomerWhatsapp] = useState(
-    displayWhatsApp(profile?.whatsapp)
-  );
-  const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>('delivery');
-  const [deliveryAddress, setDeliveryAddress] = useState(profile?.address ?? '');
-  const [scheduledDate, setScheduledDate] = useState(todayISO);
+  const [phone, setPhone] = useState(displayWhatsApp(profile?.phone));
+  const [fulfillmentType, setFulfillmentType] = useState<FulfillmentType>('delivery');
+  const [address, setAddress] = useState(profile?.address ?? '');
+  const [fulfillmentDate, setFulfillmentDate] = useState(todayISO);
   const [notes, setNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -98,7 +96,7 @@ export function CheckoutClient({
       return;
     }
 
-    const normalizedWa = normalizeIndonesianWhatsApp(customerWhatsapp);
+    const normalizedWa = normalizeIndonesianWhatsApp(phone);
     if (!normalizedWa) {
       setError(
         'Nomor WhatsApp Indonesia tidak valid. Gunakan format 08xxxxxxxxxx (contoh: 081234567890).'
@@ -106,13 +104,13 @@ export function CheckoutClient({
       return;
     }
 
-    const cleanAddress = deliveryAddress.trim();
-    if (deliveryMethod === 'delivery' && cleanAddress.length < 10) {
+    const cleanAddress = address.trim();
+    if (fulfillmentType === 'delivery' && cleanAddress.length < 10) {
       setError('Alamat lengkap pengiriman wajib diisi (sertakan jalan, nomor, kelurahan/kecamatan).');
       return;
     }
 
-    if (!scheduledDate || scheduledDate < todayISO) {
+    if (!fulfillmentDate || fulfillmentDate < todayISO) {
       setError('Tanggal pengambilan/pengiriman tidak boleh tanggal yang sudah lewat.');
       return;
     }
@@ -142,10 +140,10 @@ export function CheckoutClient({
 
       const { data, error: rpcError } = await supabase.rpc('create_order_from_cart', {
         p_customer_name: cleanName,
-        p_customer_whatsapp: normalizedWa,
-        p_delivery_method: deliveryMethod,
-        p_delivery_address: deliveryMethod === 'delivery' ? cleanAddress : null,
-        p_scheduled_date: scheduledDate,
+        p_phone: normalizedWa,
+        p_fulfillment_type: fulfillmentType,
+        p_address: fulfillmentType === 'delivery' ? cleanAddress : null,
+        p_fulfillment_date: fulfillmentDate,
         p_notes: notes.trim() || null,
         p_items: payloadItems,
       });
@@ -246,8 +244,8 @@ export function CheckoutClient({
                   type="tel"
                   required
                   inputMode="tel"
-                  value={customerWhatsapp}
-                  onChange={(e) => setCustomerWhatsapp(e.target.value)}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                   placeholder="081234567890"
                   className="h-11 w-full rounded-xl border border-[#DDD0BF] bg-[#FFFDF9] px-3.5 text-sm text-[#2B1D14] focus:border-[#7C3F23] focus:outline-none focus:ring-2 focus:ring-[#7C3F23]/15"
                 />
@@ -267,16 +265,16 @@ export function CheckoutClient({
             <div className="mt-4 grid grid-cols-2 gap-3">
               <button
                 type="button"
-                onClick={() => setDeliveryMethod('delivery')}
+                onClick={() => setFulfillmentType('delivery')}
                 className={`flex flex-col items-start gap-2 rounded-2xl border p-4 text-left transition ${
-                  deliveryMethod === 'delivery'
+                  fulfillmentType === 'delivery'
                     ? 'border-[#7C3F23] bg-[#FDF6EC] ring-1 ring-[#7C3F23]'
                     : 'border-[#E2D5C4] bg-white hover:border-[#C98A3E]'
                 }`}
               >
                 <Truck
                   className={`h-5 w-5 ${
-                    deliveryMethod === 'delivery' ? 'text-[#7C3F23]' : 'text-[#8C7563]'
+                    fulfillmentType === 'delivery' ? 'text-[#7C3F23]' : 'text-[#8C7563]'
                   }`}
                 />
                 <div>
@@ -287,16 +285,16 @@ export function CheckoutClient({
 
               <button
                 type="button"
-                onClick={() => setDeliveryMethod('pickup')}
+                onClick={() => setFulfillmentType('pickup')}
                 className={`flex flex-col items-start gap-2 rounded-2xl border p-4 text-left transition ${
-                  deliveryMethod === 'pickup'
+                  fulfillmentType === 'pickup'
                     ? 'border-[#7C3F23] bg-[#FDF6EC] ring-1 ring-[#7C3F23]'
                     : 'border-[#E2D5C4] bg-white hover:border-[#C98A3E]'
                 }`}
               >
                 <Store
                   className={`h-5 w-5 ${
-                    deliveryMethod === 'pickup' ? 'text-[#7C3F23]' : 'text-[#8C7563]'
+                    fulfillmentType === 'pickup' ? 'text-[#7C3F23]' : 'text-[#8C7563]'
                   }`}
                 />
                 <div>
@@ -306,7 +304,7 @@ export function CheckoutClient({
               </button>
             </div>
 
-            {deliveryMethod === 'delivery' && (
+            {fulfillmentType === 'delivery' && (
               <div className="mt-4">
                 <label
                   htmlFor="deliveryAddress"
@@ -319,8 +317,8 @@ export function CheckoutClient({
                   id="deliveryAddress"
                   required
                   rows={3}
-                  value={deliveryAddress}
-                  onChange={(e) => setDeliveryAddress(e.target.value)}
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
                   placeholder="Nama jalan, nomor rumah, RT/RW, patokan, kelurahan, kecamatan, kota"
                   className="w-full rounded-xl border border-[#DDD0BF] bg-[#FFFDF9] p-3.5 text-sm text-[#2B1D14] focus:border-[#7C3F23] focus:outline-none focus:ring-2 focus:ring-[#7C3F23]/15"
                 />
@@ -333,7 +331,7 @@ export function CheckoutClient({
                 className="mb-1.5 flex items-center gap-1.5 text-sm font-medium text-[#3C2B20]"
               >
                 <Calendar className="h-4 w-4 text-[#7C3F23]" />
-                Tanggal {deliveryMethod === 'pickup' ? 'Pengambilan' : 'Pengiriman'}{' '}
+                Tanggal {fulfillmentType === 'pickup' ? 'Pengambilan' : 'Pengiriman'}{' '}
                 <span className="text-[#9B2C24]">*</span>
               </label>
               <input
@@ -341,8 +339,8 @@ export function CheckoutClient({
                 type="date"
                 required
                 min={todayISO}
-                value={scheduledDate}
-                onChange={(e) => setScheduledDate(e.target.value)}
+                value={fulfillmentDate}
+                onChange={(e) => setFulfillmentDate(e.target.value)}
                 className="h-11 w-full rounded-xl border border-[#DDD0BF] bg-[#FFFDF9] px-3.5 text-sm text-[#2B1D14] focus:border-[#7C3F23] focus:outline-none focus:ring-2 focus:ring-[#7C3F23]/15"
               />
               <p className="mt-1 text-xs text-[#7B6656]">
@@ -396,7 +394,7 @@ export function CheckoutClient({
               <div className="flex items-center justify-between text-[#5C4A3D]">
                 <span>Ongkos Kirim</span>
                 <span className="text-xs font-medium text-[#9A5A13]">
-                  {deliveryMethod === 'pickup'
+                  {fulfillmentType === 'pickup'
                     ? 'Rp 0 (Ambil sendiri)'
                     : 'Dikonfirmasi via WA'}
                 </span>

@@ -13,7 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useCart } from '@/components/cart/CartContext';
-import { formatRupiah } from '@/lib/format';
+import { formatRupiah, getProductCategoryName } from '@/lib/format';
 import type { Product } from '@/lib/types';
 
 interface ProductDetailClientProps {
@@ -23,9 +23,11 @@ interface ProductDetailClientProps {
 export function ProductDetailClient({ product }: ProductDetailClientProps) {
   const { addItem, getItemQuantity } = useCart();
   const minOrder = Math.max(1, product.min_order || 1);
-  const isOutOfStock = product.stock !== null && product.stock <= 0;
-  const maxAllowed = product.stock !== null ? product.stock : null;
+  // Produk pre-order/catering tidak dibatasi stok
+  const maxAllowed = !product.is_preorder && product.stock !== null ? product.stock : null;
+  const isOutOfStock = maxAllowed !== null && maxAllowed <= 0;
   const cannotMeetMin = maxAllowed !== null && maxAllowed < minOrder;
+  const categoryName = getProductCategoryName(product);
 
   const images = Array.from(
     new Set(
@@ -151,9 +153,9 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
         {/* Details */}
         <div className="flex flex-col lg:col-span-6">
           <div className="flex flex-wrap items-center gap-2">
-            {product.category?.name && (
+            {categoryName && (
               <span className="rounded-full bg-[#F3E8D9] px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#7C3F23]">
-                {product.category.name}
+                {categoryName}
               </span>
             )}
             {product.is_preorder ? (
@@ -208,11 +210,13 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               </p>
               <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-[#2B1D14]">
                 <Package className="h-4 w-4 text-[#7C3F23]" />
-                {product.stock === null
-                  ? 'Sesuai pesanan'
-                  : product.stock > 0
-                    ? `${product.stock} ${product.unit}`
-                    : 'Stok habis'}
+                {product.is_preorder
+                  ? 'Pre-order (tanpa batas)'
+                  : maxAllowed === null
+                    ? 'Tersedia sesuai pesanan'
+                    : maxAllowed > 0
+                      ? `${maxAllowed} ${product.unit}`
+                      : 'Stok habis'}
               </p>
             </div>
           </div>
