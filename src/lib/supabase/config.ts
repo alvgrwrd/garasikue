@@ -14,7 +14,10 @@ export function isSupabaseConfigured(): boolean {
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !anonKey) return false;
-  if (url.includes('YOUR_PROJECT_ID') || anonKey.includes('YOUR_SUPABASE_ANON_KEY')) {
+  if (
+    url.toLowerCase().includes('your_project_id') ||
+    anonKey.toLowerCase().includes('your_supabase_anon_key')
+  ) {
     return false;
   }
 
